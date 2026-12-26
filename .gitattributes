@@ -1,0 +1,25 @@
+* text=auto
+
+# Unity YAML: merge as text, keep LF
+*.unity    text eol=lf linguist-generated
+*.prefab   text eol=lf linguist-generated
+*.asset    text eol=lf linguist-generated
+*.meta     text eol=lf linguist-generated
+*.mat      text eol=lf
+*.anim     text eol=lf
+*.controller text eol=lf
+
+# Code and UI
+*.cs   text eol=lf diff=csharp
+*.uxml text eol=lf
+*.uss  text eol=lf
+*.tss  text eol=lf
+*.json text eol=lf
+*.md   text eol=lf
+*.txt  text eol=lf
+
+# Binary
+*.png binary
+*.jpg binary
+*.ttf binary
+*.otf binary

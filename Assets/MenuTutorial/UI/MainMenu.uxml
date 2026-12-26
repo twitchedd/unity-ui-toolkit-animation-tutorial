@@ -1,0 +1,63 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="MainMenu.uss" />
+    <ui:VisualElement name="screen" class="screen">
+        <ui:VisualElement name="left-column" class="left-column" picking-mode="Ignore">
+
+            <!-- Main menu -->
+            <ui:VisualElement name="menu-panel" class="panel menu-panel">
+                <ui:Label name="title" text="SKYWARD" class="title" />
+                <ui:Label name="subtitle" text="A tiny UI Toolkit main menu" class="subtitle" />
+                <ui:VisualElement name="buttons" class="buttons">
+                    <ui:Button name="play-button" text="Play" class="menu-button menu-button--primary menu-button--play">
+                        <ui:VisualElement picking-mode="Ignore" class="icon icon--play" />
+                    </ui:Button>
+                    <ui:Button name="reward-button" text="Claim reward" class="menu-button">
+                        <ui:VisualElement picking-mode="Ignore" class="icon icon--reward" />
+                    </ui:Button>
+                    <ui:Button name="settings-button" text="Settings" class="menu-button">
+                        <ui:VisualElement picking-mode="Ignore" class="icon icon--settings" />
+                    </ui:Button>
+                    <ui:Button name="online-button" text="Online  (locked)" class="menu-button menu-button--locked">
+                        <ui:VisualElement picking-mode="Ignore" class="icon icon--locked" />
+                    </ui:Button>
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+            <!-- Settings (hidden until opened) -->
+            <ui:VisualElement name="settings-panel" class="panel settings-panel">
+                <ui:Label text="Settings" class="panel-title settings-title" />
+                <ui:Toggle name="music-toggle" label="Music" value="true" class="setting" />
+                <ui:Toggle name="sfx-toggle" label="Sound effects" value="true" class="setting" />
+                <ui:Toggle name="reduce-motion-toggle" label="Reduce motion" value="false" class="setting" />
+                <ui:Slider name="volume-slider" label="Volume" low-value="0" high-value="100" value="80" fill="true" class="setting" />
+                <ui:Button name="back-button" text="Back" class="menu-button back-button menu-button--back">
+                    <ui:VisualElement picking-mode="Ignore" class="icon icon--back" />
+                </ui:Button>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Player card -->
+        <ui:VisualElement name="player-card" class="panel player-card">
+            <ui:VisualElement class="player-header" picking-mode="Ignore">
+                <ui:VisualElement class="avatar" />
+                <ui:Label text="Pilot Nova" class="player-name pilot-name" />
+                <ui:Label name="level-label" text="Level 7" class="player-level level-label" />
+            </ui:VisualElement>
+            <ui:Label text="Experience" class="stat-caption caption caption--xp" />
+            <ui:Label name="xp-label" text="320 / 1000 XP" class="xp-label" />
+            <ui:VisualElement name="xp-track" class="xp-track xp-bar">
+                <ui:VisualElement name="xp-fill" class="xp-fill" />
+            </ui:VisualElement>
+            <ui:Label text="Coins" class="stat-caption caption caption--coins" />
+            <ui:VisualElement class="coins-row coins">
+                <ui:VisualElement name="coin-icon" class="coin-icon" />
+                <ui:Label name="coins-label" text="1,250" class="coins-label" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <!-- Toast layer: full width, centers the toast at the bottom -->
+        <ui:VisualElement name="toast-layer" class="toast-layer" picking-mode="Ignore">
+            <ui:Label name="toast" text="Reward claimed" class="toast" picking-mode="Ignore" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

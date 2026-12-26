@@ -1,0 +1,51 @@
+STEP 0: what USS transitions can and can't do (the "problem" section). No Cascade yet.
+Use this in the Start scene, then undo it (Ctrl+Z / delete) before Step 1.
+
+1) Hover already works with plain USS. It is in MainMenu.uss right now:
+
+.menu-button {
+    transition-property: background-color;
+    transition-duration: 0.15s;
+}
+.menu-button:hover {
+    background-color: rgb(38, 166, 206);
+}
+
+2) Try to fade the settings panel in and out with USS only.
+Paste at the END of Assets/MenuTutorial/UI/MainMenu.uss:
+
+.settings-panel {
+    opacity: 0;
+    transition-property: opacity;
+    transition-duration: 0.3s;
+}
+
+.settings-panel--open {
+    display: flex;
+    opacity: 1;
+}
+
+3) In Assets/MenuTutorial/Scripts/MainMenu.cs, replace OpenSettings and CloseSettings with:
+
+    void OpenSettings()
+    {
+        menuPanel.style.display = DisplayStyle.None;
+        settingsPanel.AddToClassList("settings-panel--open");
+    }
+
+    void CloseSettings()
+    {
+        settingsPanel.RemoveFromClassList("settings-panel--open");
+        menuPanel.style.display = DisplayStyle.Flex;
+    }
+
+What you see (checked in Unity 6000.4.7f1):
+- Open: the panel fades in. USS can do that.
+- Close: the panel is gone at once. display: none applies on the same frame,
+  so the fade out runs on a panel you can't see.
+- To fix the close with USS alone you would remove the class, listen for TransitionEndEvent
+  (and TransitionCancelEvent), then set display none, and handle the case where the
+  player clicks again in the middle. And you still can't count a number up, shake a
+  button, or wait for one animation before the next from C#.
+
+Undo all three changes before Step 1.

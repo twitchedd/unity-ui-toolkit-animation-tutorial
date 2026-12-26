@@ -1,0 +1,380 @@
+/* Skyward main menu: sky islands */
+
+.screen {
+    flex-grow: 1;
+    background-image: url("Sky/background.png");
+    background-size: 100% 100%;
+    -unity-font-definition: url("Fonts/Baloo2-ExtraBold.ttf");
+    color: rgb(36, 80, 107);
+}
+
+/* ---------- Menu ---------- */
+
+.menu-panel {
+    position: absolute;
+    left: 110px;
+    top: 88px;
+    width: 640px;
+}
+
+.title {
+    height: 136px;
+    margin: 0;
+    padding: 0;
+    -unity-font-definition: url("Fonts/TitanOne.ttf");
+    font-size: 122px;
+    -unity-text-align: middle-left;
+    color: rgb(255, 255, 255);
+    text-shadow: 0 8px 0 rgb(28, 127, 168);
+}
+
+.subtitle {
+    height: 44px;
+    margin: 0 0 34px 0;
+    padding: 0;
+    -unity-font-definition: url("Fonts/Baloo2-ExtraBold.ttf");
+    font-size: 36px;
+    -unity-text-align: middle-left;
+    color: rgb(20, 96, 127);
+}
+
+.menu-button {
+    height: 118px;
+    margin: 0 0 22px 0;
+    padding: 0 36px 0 110px;
+    -unity-font-definition: url("Fonts/Baloo2-ExtraBold.ttf");
+    font-size: 46px;
+    -unity-text-align: middle-left;
+    color: rgb(255, 255, 255);
+    background-color: rgb(22, 136, 173);
+    background-image: url("Sky/gloss.png");
+    background-size: 100% 100%;
+    border-width: 0 0 12px 0;
+    border-color: rgb(15, 97, 126);
+    border-radius: 34px;
+    transform-origin: center;
+    transition-property: background-color;
+    transition-duration: 0.15s;
+}
+
+.menu-button:focus {
+    border-color: rgb(15, 97, 126);
+}
+
+.menu-button:hover {
+    background-color: rgb(38, 166, 206);
+}
+
+.menu-button:active {
+    background-color: rgb(15, 108, 140);
+}
+
+.menu-button--play {
+    color: rgb(255, 255, 255);
+    background-color: rgb(226, 74, 50);
+}
+
+.menu-button--play, .menu-button--play:focus {
+    border-color: rgb(168, 46, 28);
+}
+
+.menu-button--play:hover {
+    background-color: rgb(247, 98, 72);
+}
+
+.menu-button--play:active {
+    background-color: rgb(196, 58, 37);
+}
+
+.menu-button--locked {
+    color: rgb(238, 246, 249);
+    background-color: rgb(104, 135, 149);
+}
+
+.menu-button--locked, .menu-button--locked:focus {
+    border-color: rgb(78, 106, 119);
+}
+
+.menu-button--locked:hover {
+    background-color: rgb(116, 148, 163);
+}
+
+.menu-button--locked:active {
+    background-color: rgb(104, 135, 149);
+}
+
+.menu-button--back {
+    margin: 26px 0 0 0;
+}
+
+.icon {
+    position: absolute;
+    left: 36px;
+    top: 29px;
+    width: 48px;
+    height: 48px;
+    background-size: contain;
+}
+
+.icon--play { background-image: url("Sky/icon-play.png"); }
+.icon--reward { background-image: url("Sky/icon-gift.png"); }
+.icon--settings { background-image: url("Sky/icon-gear.png"); }
+.icon--locked { background-image: url("Sky/icon-lock.png"); }
+.icon--back { background-image: url("Sky/icon-back.png"); }
+
+/* ---------- Settings ---------- */
+
+.settings-panel {
+    display: none;
+    position: absolute;
+    left: 110px;
+    top: 150px;
+    width: 640px;
+    padding: 40px 48px 44px 48px;
+    background-color: rgb(255, 250, 240);
+    border-width: 0 0 12px 0;
+    border-color: rgb(230, 207, 168);
+    border-radius: 48px;
+}
+
+.settings-title {
+    height: 92px;
+    margin: 0 0 22px 0;
+    padding: 0;
+    -unity-font-definition: url("Fonts/TitanOne.ttf");
+    font-size: 76px;
+    -unity-text-align: middle-left;
+    color: rgb(22, 136, 173);
+}
+
+.setting {
+    flex-direction: row;
+    align-items: center;
+    height: 92px;
+    margin: 0;
+}
+
+.setting > .unity-base-field__label {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 42px;
+    -unity-text-align: middle-left;
+    color: rgb(36, 80, 107);
+}
+
+.setting > .unity-toggle__input {
+    flex-grow: 0;
+    flex-shrink: 0;
+    width: 64px;
+    flex-basis: 64px;
+    justify-content: flex-end;
+}
+
+.setting > .unity-toggle__input > .unity-toggle__checkmark {
+    width: 64px;
+    height: 64px;
+    margin: 0;
+    background-color: rgb(204, 220, 226);
+    background-image: none;
+    background-size: 70% 70%;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-width: 0;
+    border-radius: 20px;
+}
+
+.setting:checked > .unity-toggle__input > .unity-toggle__checkmark {
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+    background-color: rgb(36, 158, 104);
+    background-image: url("Sky/icon-check.png");
+}
+
+.setting > .unity-base-slider__input {
+    flex-grow: 0;
+    width: 260px;
+    height: 44px;
+}
+
+.setting .unity-base-slider__drag-container {
+    flex-grow: 1;
+}
+
+.setting .unity-base-slider__tracker, .setting .unity-base-slider__fill {
+    position: absolute;
+    left: 0;
+    top: 14px;
+    height: 16px;
+    margin: 0;
+    border-width: 0;
+    border-radius: 8px;
+}
+
+.setting .unity-base-slider__tracker {
+    right: 0;
+    background-color: rgb(204, 220, 226);
+}
+
+.setting .unity-base-slider__fill {
+    background-color: rgb(22, 136, 173);
+}
+
+.setting .unity-base-slider__dragger-border {
+    display: none;
+}
+
+.setting .unity-base-slider__dragger {
+    top: 0;
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    border-width: 6px;
+    border-radius: 22px;
+    border-color: rgb(255, 255, 255);
+    background-color: rgb(255, 201, 60);
+}
+
+/* ---------- Player card ---------- */
+
+.player-card {
+    position: absolute;
+    right: 70px;
+    top: 48px;
+    width: 740px;
+    height: 262px;
+    background-color: rgb(255, 250, 240);
+    border-width: 0 0 12px 0;
+    border-color: rgb(230, 207, 168);
+    border-radius: 44px;
+}
+
+.avatar {
+    position: absolute;
+    left: 32px;
+    top: 20px;
+    width: 126px;
+    height: 126px;
+    background-image: url("Sky/avatar.png");
+    background-size: 100% 100%;
+    border-width: 7px;
+    border-color: rgb(255, 201, 60);
+    border-radius: 63px;
+}
+
+.pilot-name, .level-label, .caption, .xp-label, .coins-label {
+    margin: 0;
+    padding: 0;
+}
+
+.pilot-name, .level-label, .caption, .xp-label, .coins, .xp-bar {
+    position: absolute;
+}
+
+.pilot-name {
+    left: 182px;
+    top: 32px;
+    height: 54px;
+    -unity-font-definition: url("Fonts/Baloo2-ExtraBold.ttf");
+    font-size: 48px;
+    -unity-text-align: middle-left;
+    color: rgb(36, 80, 107);
+}
+
+.level-label {
+    left: 182px;
+    top: 88px;
+    height: 44px;
+    -unity-font-definition: url("Fonts/Baloo2-ExtraBold.ttf");
+    font-size: 38px;
+    -unity-text-align: middle-left;
+    color: rgb(200, 62, 40);
+}
+
+.caption {
+    height: 36px;
+    -unity-font-definition: url("Fonts/Baloo2-SemiBold.ttf");
+    font-size: 30px;
+    -unity-text-align: middle-left;
+    color: rgb(85, 120, 140);
+}
+
+.caption--xp { left: 32px; top: 152px; }
+.caption--coins { right: 32px; top: 20px; }
+
+.xp-label {
+    right: 32px;
+    top: 152px;
+    height: 36px;
+    font-size: 30px;
+    -unity-text-align: middle-right;
+    color: rgb(36, 80, 107);
+}
+
+.xp-bar {
+    left: 32px;
+    right: 32px;
+    top: 194px;
+    height: 32px;
+    overflow: hidden;
+    background-color: rgb(204, 220, 226);
+    border-radius: 16px;
+}
+
+.xp-fill {
+    width: 32%;
+    height: 100%;
+    background-color: rgb(60, 201, 138);
+    border-radius: 16px;
+    background-image: url("Sky/gloss.png");
+    background-size: 100% 100%;
+}
+
+.coins {
+    right: 32px;
+    top: 56px;
+    height: 66px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.coin-icon {
+    width: 66px;
+    height: 66px;
+    margin-right: 14px;
+    background-image: url("Sky/coin.png");
+    background-size: contain;
+}
+
+.coins-label {
+    height: 66px;
+    -unity-font-definition: url("Fonts/Baloo2-ExtraBold.ttf");
+    font-size: 58px;
+    -unity-text-align: middle-right;
+    color: rgb(36, 80, 107);
+}
+
+/* ---------- Toast ---------- */
+
+.toast-layer {
+    position: absolute;
+    left: 0px;
+    right: 0;
+    bottom: 52px;
+    align-items: center;
+}
+
+.toast {
+    display: none;
+    height: 84px;
+    margin: 0;
+    padding: 0 48px;
+    -unity-font-definition: url("Fonts/Baloo2-ExtraBold.ttf");
+    font-size: 40px;
+    -unity-text-align: middle-center;
+    color: rgb(255, 255, 255);
+    background-color: rgb(36, 80, 107);
+    border-width: 0;
+    border-radius: 42px;
+}

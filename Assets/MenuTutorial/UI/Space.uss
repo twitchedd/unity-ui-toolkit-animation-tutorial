@@ -1,0 +1,389 @@
+/* Skyward main menu: space hangar */
+
+.screen {
+    flex-grow: 1;
+    background-image: url("Space/background.png");
+    background-size: 100% 100%;
+    -unity-font-definition: url("Fonts/Rajdhani-SemiBold.ttf");
+    color: rgb(217, 238, 244);
+}
+
+/* ---------- Menu ---------- */
+
+.menu-panel {
+    position: absolute;
+    left: 110px;
+    top: 150px;
+    width: 640px;
+    height: 698px;
+    padding: 60px 64px 0 64px;
+    background-image: url("Space/frame.png");
+    -unity-slice-left: 48;
+    -unity-slice-top: 48;
+    -unity-slice-right: 48;
+    -unity-slice-bottom: 48;
+}
+
+.title {
+    height: 104px;
+    margin: 0;
+    padding: 0;
+    -unity-font-definition: url("Fonts/Orbitron-Black.ttf");
+    font-size: 80px;
+    -unity-text-align: middle-left;
+    color: rgb(242, 251, 255);
+    letter-spacing: 3px;
+    text-shadow: 0 0 26px rgba(79, 214, 234, 0.75);
+}
+
+.subtitle {
+    height: 42px;
+    margin: 0 0 34px 0;
+    padding: 0;
+    -unity-font-definition: url("Fonts/Rajdhani-SemiBold.ttf");
+    font-size: 32px;
+    -unity-text-align: middle-left;
+    color: rgb(143, 211, 226);
+}
+
+.menu-button {
+    height: 88px;
+    margin: 0 0 18px 0;
+    padding: 0 28px 0 98px;
+    -unity-font-definition: url("Fonts/Rajdhani-Bold.ttf");
+    font-size: 40px;
+    -unity-text-align: middle-left;
+    color: rgb(227, 247, 252);
+    background-color: rgba(38, 92, 128, 0.55);
+    border-width: 2px 2px 2px 8px;
+    border-color: rgb(95, 230, 247);
+    border-radius: 0;
+    transform-origin: center;
+    transition-property: background-color;
+    transition-duration: 0.15s;
+}
+
+.menu-button:focus {
+    border-color: rgb(95, 230, 247);
+}
+
+.menu-button:hover {
+    background-color: rgba(70, 160, 195, 0.7);
+}
+
+.menu-button:active {
+    background-color: rgba(24, 62, 90, 0.8);
+}
+
+.menu-button--play {
+    color: rgb(27, 18, 6);
+    background-color: rgb(255, 176, 46);
+    background-image: url("Space/gloss.png");
+    background-size: 100% 100%;
+}
+
+.menu-button--play, .menu-button--play:focus {
+    border-color: rgb(255, 216, 138);
+}
+
+.menu-button--play:hover {
+    background-color: rgb(255, 200, 96);
+}
+
+.menu-button--play:active {
+    background-color: rgb(224, 146, 24);
+}
+
+.menu-button--locked {
+    color: rgb(145, 157, 186);
+    background-color: rgba(20, 34, 60, 0.55);
+}
+
+.menu-button--locked, .menu-button--locked:focus {
+    border-color: rgba(127, 139, 168, 0.4);
+}
+
+.menu-button--locked:hover {
+    background-color: rgba(34, 52, 84, 0.7);
+}
+
+.menu-button--locked:active {
+    background-color: rgba(20, 34, 60, 0.55);
+}
+
+.menu-button--back {
+    margin: 26px 0 0 0;
+}
+
+.icon {
+    position: absolute;
+    left: 28px;
+    top: 23px;
+    width: 38px;
+    height: 38px;
+    background-size: contain;
+}
+
+.icon--play { background-image: url("Space/icon-play.png"); }
+.icon--reward { background-image: url("Space/icon-gift.png"); }
+.icon--settings { background-image: url("Space/icon-gear.png"); }
+.icon--locked { background-image: url("Space/icon-lock.png"); }
+.icon--back { background-image: url("Space/icon-back.png"); }
+
+/* ---------- Settings ---------- */
+
+.settings-panel {
+    display: none;
+    position: absolute;
+    left: 110px;
+    top: 150px;
+    width: 640px;
+    height: 652px;
+    padding: 60px 64px 0 64px;
+    background-image: url("Space/frame.png");
+    -unity-slice-left: 48;
+    -unity-slice-top: 48;
+    -unity-slice-right: 48;
+    -unity-slice-bottom: 48;
+}
+
+.settings-title {
+    height: 72px;
+    margin: 0 0 26px 0;
+    padding: 0;
+    -unity-font-definition: url("Fonts/Orbitron-Black.ttf");
+    font-size: 56px;
+    -unity-text-align: middle-left;
+    color: rgb(242, 251, 255);
+}
+
+.setting {
+    flex-direction: row;
+    align-items: center;
+    height: 78px;
+    margin: 0;
+}
+
+.setting > .unity-base-field__label {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 38px;
+    -unity-text-align: middle-left;
+    color: rgb(217, 238, 244);
+}
+
+.setting > .unity-toggle__input {
+    flex-grow: 0;
+    flex-shrink: 0;
+    width: 48px;
+    flex-basis: 48px;
+    justify-content: flex-end;
+}
+
+.setting > .unity-toggle__input > .unity-toggle__checkmark {
+    width: 48px;
+    height: 48px;
+    margin: 0;
+    background-color: rgba(38, 92, 128, 0.4);
+    background-image: none;
+    background-size: 70% 70%;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-width: 3px;
+    border-radius: 0;
+    border-color: rgb(95, 230, 247);
+}
+
+.setting:checked > .unity-toggle__input > .unity-toggle__checkmark {
+    -unity-background-image-tint-color: rgb(255, 255, 255);
+    background-color: rgba(38, 92, 128, 0.8);
+    background-image: url("Space/icon-check.png");
+}
+
+.setting > .unity-base-slider__input {
+    flex-grow: 0;
+    width: 250px;
+    height: 36px;
+}
+
+.setting .unity-base-slider__drag-container {
+    flex-grow: 1;
+}
+
+.setting .unity-base-slider__tracker, .setting .unity-base-slider__fill {
+    position: absolute;
+    left: 0;
+    top: 14px;
+    height: 8px;
+    margin: 0;
+    border-width: 0;
+    border-radius: 0px;
+}
+
+.setting .unity-base-slider__tracker {
+    right: 0;
+    background-color: rgb(30, 58, 84);
+}
+
+.setting .unity-base-slider__fill {
+    background-color: rgb(95, 230, 247);
+}
+
+.setting .unity-base-slider__dragger-border {
+    display: none;
+}
+
+.setting .unity-base-slider__dragger {
+    top: 0;
+    width: 16px;
+    height: 36px;
+    margin: 0;
+    border-width: 0px;
+    border-radius: 0px;
+    border-color: rgb(255, 176, 46);
+    background-color: rgb(255, 176, 46);
+}
+
+/* ---------- Player card ---------- */
+
+.player-card {
+    position: absolute;
+    right: 72px;
+    top: 56px;
+    width: 740px;
+    height: 262px;
+    background-image: url("Space/frame.png");
+    -unity-slice-left: 48;
+    -unity-slice-top: 48;
+    -unity-slice-right: 48;
+    -unity-slice-bottom: 48;
+}
+
+.avatar {
+    position: absolute;
+    left: 28px;
+    top: 26px;
+    width: 124px;
+    height: 124px;
+    background-image: url("Space/avatar.png");
+    background-size: 100% 100%;
+    border-width: 3px;
+    border-color: rgb(95, 230, 247);
+}
+
+.pilot-name, .level-label, .caption, .xp-label, .coins-label {
+    margin: 0;
+    padding: 0;
+}
+
+.pilot-name, .level-label, .caption, .xp-label, .coins, .xp-bar {
+    position: absolute;
+}
+
+.pilot-name {
+    left: 178px;
+    top: 42px;
+    height: 48px;
+    -unity-font-definition: url("Fonts/Rajdhani-Bold.ttf");
+    font-size: 44px;
+    -unity-text-align: middle-left;
+    color: rgb(242, 251, 255);
+}
+
+.level-label {
+    left: 178px;
+    top: 88px;
+    height: 42px;
+    -unity-font-definition: url("Fonts/Rajdhani-Bold.ttf");
+    font-size: 36px;
+    -unity-text-align: middle-left;
+    color: rgb(255, 181, 61);
+}
+
+.caption {
+    height: 34px;
+    -unity-font-definition: url("Fonts/Rajdhani-SemiBold.ttf");
+    font-size: 30px;
+    -unity-text-align: middle-left;
+    color: rgb(143, 211, 226);
+}
+
+.caption--xp { left: 28px; top: 162px; }
+.caption--coins { right: 28px; top: 24px; }
+
+.xp-label {
+    right: 28px;
+    top: 162px;
+    height: 34px;
+    font-size: 30px;
+    -unity-text-align: middle-right;
+    color: rgb(242, 251, 255);
+}
+
+.xp-bar {
+    left: 28px;
+    right: 28px;
+    top: 204px;
+    height: 24px;
+    overflow: hidden;
+    background-color: rgb(11, 33, 54);
+    border-width: 2px;
+    border-color: rgba(95, 230, 247, 0.45);
+}
+
+.xp-fill {
+    width: 32%;
+    height: 100%;
+    background-color: rgb(73, 227, 176);
+}
+
+.coins {
+    right: 28px;
+    top: 62px;
+    height: 58px;
+    flex-direction: row;
+    align-items: center;
+}
+
+.coin-icon {
+    width: 52px;
+    height: 52px;
+    margin-right: 14px;
+    background-image: url("Space/coin.png");
+    background-size: contain;
+}
+
+.coins-label {
+    height: 58px;
+    -unity-font-definition: url("Fonts/Rajdhani-Bold.ttf");
+    font-size: 52px;
+    -unity-text-align: middle-right;
+    color: rgb(242, 251, 255);
+}
+
+/* ---------- Toast ---------- */
+
+.toast-layer {
+    position: absolute;
+    left: 0px;
+    right: 0;
+    bottom: 60px;
+    align-items: center;
+}
+
+.toast {
+    display: none;
+    height: 76px;
+    margin: 0;
+    padding: 0 40px;
+    -unity-font-definition: url("Fonts/Rajdhani-Bold.ttf");
+    font-size: 36px;
+    -unity-text-align: middle-center;
+    color: rgb(234, 252, 255);
+    background-color: rgba(9, 40, 62, 0.94);
+    border-width: 2px;
+    border-color: rgb(95, 230, 247);
+}
